@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İyi ki doğdunuz, baba</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sky:#101a3d;--deep:#070c22;--gold:#f2c66d;--paper:#fbf5e8;--ink:#2a2440;--rose:#e8788a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit;margin:0}
+body{background:linear-gradient(var(--deep),var(--sky) 50%,var(--deep));color:var(--paper);font:18px/1.7 "Nunito Sans",sans-serif;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+[hidden]{display:none!important}
+section{min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:24px;padding:56px 20px;max-width:680px;margin:auto}
+h1,h2{font-family:"Cormorant Garamond",serif;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(3rem,13vw,6rem);color:var(--gold)}
+h2{font-size:clamp(2.1rem,8vw,3.2rem)}
+button{font:700 1rem "Nunito Sans",sans-serif;background:var(--gold);color:var(--ink);border:0;border-radius:99px;padding:14px 30px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.letter{background:var(--paper);color:var(--ink);text-align:left;padding:32px 26px;border-radius:6px;transform:rotate(-1deg)}
+.letter p+p{margin-top:14px}
+#stars{position:relative;width:100%;height:320px}
+.star{position:absolute;background:none;color:#6673a8;font-size:44px;padding:8px;transform:translate(-50%,-50%);transition:color .3s,text-shadow .3s}
+.star.on{color:var(--gold);text-shadow:0 0 18px var(--gold)}
+#wish{min-height:5em;font-family:"Cormorant Garamond",serif;font-size:1.7rem;line-height:1.35}
+#cake{width:240px;margin-top:40px}
+.candles{display:flex;justify-content:space-around;padding:0 30px}
+.candle{width:12px;height:52px;background:repeating-linear-gradient(45deg,var(--paper) 0 6px,var(--rose) 6px 12px);position:relative;border:0;border-radius:2px;padding:0}
+.candle::after{content:"";position:absolute;width:18px;height:28px;top:-30px;left:-3px;background:radial-gradient(circle at 50% 70%,#fff,var(--gold) 45%,#ff7a2f);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;animation:f .5s infinite alternate}
+.candle.off::after{display:none}
+@keyframes f{to{transform:scale(.88,1.1) rotate(4deg)}}
+.tier{height:66px;background:var(--rose);border-top:16px solid var(--paper);border-radius:12px 12px 4px 4px}
+#photos{display:none}
+#photos img{max-width:100%;border:10px solid var(--paper);border-radius:4px}
+.award{border:6px double var(--gold);border-radius:8px;padding:32px 22px;width:100%}
+.award h2{color:var(--gold)}
+#count{font:700 clamp(2.6rem,12vw,4.5rem) "Cormorant Garamond",serif;color:var(--gold);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.candle::after{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<section>
+  <p>31 Aralık</p>
+  <h1>Baba, iyi ki doğdunuz</h1>
+  <p>Bu gece bütün dünya havai fişek atıyor. Benim için ilk kutlama sizin.</p>
+  <button id="start">Sürprizi açın</button>
+</section>
+
+<section id="next">
+  <h2>Size bir mektubum var</h2>
+  <div class="letter">
+    <p>Kıymetli babam,</p>
+    <p>Bugün sizin gününüz. Her zaman söyleyemiyorum ama varlığınız bana güç veriyor. Emeğiniz, sabrınız ve duanız için teşekkür ederim.</p>
+    <p>Ben bir yazılımcıyım ve size en güzel hediyeyi kendi elimle yapmak istedim. Sağlıkla, huzurla, uzun yıllar başımızda olun.</p>
+    <p>Sizi çok seviyorum.</p>
+  </div>
+</section>
+
+<section id="photos"><h2>Bizim anılarımız</h2></section>
+
+<section>
+  <h2>Her yıldızda bir dileğim var</h2>
+  <p>Yıldızlara dokunun.</p>
+  <div id="stars"></div>
+  <p id="wish" aria-live="polite"></p>
+</section>
+
+<section>
+  <div class="award">
+    <h2>Dünyanın En İyi Babası Ödülü</h2>
+    <p>Sabrı, emeği ve büyük yüreği için babama takdim edilir. Jüri tek kişiydi ve kararından çok emin.</p>
+  </div>
+</section>
+
+<section>
+  <h2 id="ct">Bir dilek tutun</h2>
+  <p>Mumları söndürmek için üzerlerine dokunun.</p>
+  <div id="cake">
+    <div class="candles"></div>
+    <div class="tier" style="margin:0 36px"></div>
+    <div class="tier"></div>
+  </div>
+  <button id="again" hidden>Havai fişekleri tekrar atın</button>
+</section>
+
+<section id="ny">
+  <h2>Moskova saatiyle yeni yıla kalan süre</h2>
+  <p id="count"></p>
+  <p>Yeni yaşınız ve yeni yılınız birlikte kutlu olsun.</p>
+</section>
+
+<script>
+// Fotoğraf eklemek için buraya yazın
+const PHOTOS = [];
+const WISHES = ["Sağlığınız hiç bozulmasın.","Yüzünüzden gülümseme eksik olmasın.","Sofranız hep kalabalık ve neşeli olsun.","Emeklerinizin karşılığını fazlasıyla görün.","Kalbiniz hep huzurlu olsun.","Daha nice yılları birlikte kutlayalım."];
+const $ = s => document.querySelector(s);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv = $('#c'), x = cv.getContext('2d');
+let parts = [], running = false;
+
+function size(){ cv.width = innerWidth; cv.height = innerHeight; }
+size(); addEventListener('resize', size);
+
+function burst(){
+  if (calm) return;
+  const px = Math.random()*cv.width, py = cv.height*(.1+Math.random()*.4);
+  const col = `hsl(${Math.random()*360} 90% 68%)`;
+  for (let i=0;i<70;i++){
+    const a = Math.random()*6.28, v = 1+Math.random()*4;
+    parts.push({x:px,y:py,dx:Math.cos(a)*v,dy:Math.sin(a)*v,life:1,col});
+  }
+  if (!running){ running = true; draw(); }
+}
+function draw(){
+  x.clearRect(0,0,cv.width,cv.height);
+  parts = parts.filter(p => p.life > 0);
+  for (const p of parts){
+    p.x += p.dx; p.y += p.dy; p.dy += .04; p.life -= .014;
+    x.globalAlpha = Math.max(p.life,0); x.fillStyle = p.col;
+    x.fillRect(p.x,p.y,3,3);
+  }
+  if (parts.length) requestAnimationFrame(draw); else running = false;
+}
+const show = () => { for (let i=0;i<9;i++) setTimeout(burst, i*350); };
+
+$('#start').onclick = () => { show(); setTimeout(() => $('#next').scrollIntoView({behavior: calm?'auto':'smooth'}), 2500); };
+$('#again').onclick = show;
+
+if (PHOTOS.length){
+  $('#photos').style.display = 'flex';
+  PHOTOS.forEach(src => { const i = new Image(); i.src = src; i.alt = 'Aile fotoğrafı'; $('#photos').append(i); });
+}
+
+[[15,30],[40,12],[72,24],[25,72],[55,55],[84,75]].forEach(([l,t],i) => {
+  const b = document.createElement('button');
+  b.className = 'star'; b.textContent = '★'; b.style.left = l+'%'; b.style.top = t+'%';
+  b.setAttribute('aria-label', 'Dilek ' + (i+1));
+  b.onclick = () => { b.classList.add('on'); $('#wish').textContent = WISHES[i]; };
+  $('#stars').append(b);
+});
+
+for (let i=0;i<5;i++){
+  const c = document.createElement('button');
+  c.className = 'candle'; c.setAttribute('aria-label','Mumu söndür');
+  c.onclick = () => {
+    c.classList.add('off');
+    if (document.querySelectorAll('.candle.off').length === 5){
+      $('#ct').textContent = 'Dileğiniz kabul olsun!';
+      $('#again').hidden = false; show();
+    }
+  };
+  $('.candles').append(c);
+}
+
+const end = Date.parse('2027-01-01T00:00:00+03:00');
+if (Math.abs(end - Date.now()) < 48*3600*1000){
+  const tick = () => {
+    const s = Math.max(0, Math.floor((end - Date.now())/1000));
+    $('#count').textContent = [s/3600, s/60%60, s%60].map(n => String(Math.floor(n)).padStart(2,'0')).join(':');
+    if (!s){ $('#count').textContent = 'Mutlu yıllar!'; clearInterval(timer); show(); }
+  };
+  const timer = setInterval(tick, 1000); tick();
+} else $('#ny').hidden = true;
+</script>
+</body>
+</html>
